@@ -1,0 +1,9 @@
+{
+  "name": "Hair AI \u2014 Personal Hairstylist",
+  "short_name": "Hair AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f2",
+  "theme_color": "#17191f",
+  "description": "Your private personal hairstylist."
+}

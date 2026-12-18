@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17191f">
+<meta name="description" content="Your private AI hairstylist.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Hair AI — Your Personal Hairstylist</title>
+<style>
+:root{--bg:#f5f5f2;--ink:#17191f;--muted:#737780;--card:#fff;--line:#e5e6e2;--accent:#242832}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#17191f;color:white;padding:22px 20px 25px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:2px;font-size:20px}.tag{font-size:11px;color:#c8cbd2;letter-spacing:1.2px;margin-top:5px}
+main{max-width:720px;margin:auto;padding:18px 16px 100px}.hero{padding:16px 2px 20px}.hero h1{font-size:29px;line-height:1.1;margin:0 0 9px}.hero p{color:var(--muted);margin:0;line-height:1.45}
+.notice{background:#fff8e8;border:1px solid #f0e2bf;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;margin:0 0 18px}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:18px}.tab{border:1px solid var(--line);background:white;border-radius:99px;padding:10px 14px;white-space:nowrap;font-weight:600;color:#50545c}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.panel{display:none}.panel.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;margin:8px 0 12px}.section-head h2{font-size:19px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}.upload{border:1.5px dashed #bfc2c5;border-radius:14px;padding:22px 15px;text-align:center;background:#fafaf8}.upload strong{display:block;margin:7px 0 4px}.upload small{color:var(--muted);line-height:1.4;display:block}.btn{display:inline-block;border:0;background:var(--ink);color:white;border-radius:11px;padding:12px 16px;font-weight:650;margin-top:13px;cursor:pointer}.btn.secondary{background:#eceeea;color:var(--ink)}input[type=file]{display:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.photo{position:relative;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#eee;min-height:120px}.photo img{width:100%;height:190px;object-fit:cover;display:block}.photo .meta{padding:9px;background:white;font-size:12px;font-weight:600}.remove{position:absolute;top:7px;right:7px;border:0;background:#17191fdd;color:white;border-radius:99px;width:28px;height:28px;font-size:17px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:18px 8px}.field{margin:12px 0}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font:inherit}.steps{display:grid;gap:10px}.step{display:flex;gap:12px;align-items:flex-start}.num{background:#eceeea;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font-weight:700;flex:none}.step p{margin:2px 0;color:var(--muted);font-size:13px;line-height:1.4}.step b{color:var(--ink);font-size:14px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:11px 12px calc(11px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:36px;font-size:11px;color:#686d75}
+footer span{display:grid;justify-items:center;gap:4px}footer b{font-size:19px;color:#222630}
+@media(min-width:600px){main{padding-top:26px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo img{height:220px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">HAIR AI</div><div class="tag">YOUR PERSONAL AI HAIRSTYLIST</div></div><div aria-hidden="true">✦</div></div></header>
+<main>
+<section class="hero"><h1>Find your best look.</h1><p>Build your personal hair profile, collect inspiration, and prepare for your next barber visit.</p></section>
+<div class="notice"><b>Private photo storage:</b> Photos you add here stay in this browser on this device. They are not uploaded to a server by this starter app. Clearing browser website data will remove them.</div>
+<nav class="tabs" aria-label="App sections">
+<button class="tab active" data-tab="profile">My Profile</button><button class="tab" data-tab="inspiration">Inspiration</button><button class="tab" data-tab="looks">My Looks</button><button class="tab" data-tab="barber">Barber Mode</button>
+</nav>
+<section class="panel active" id="profile">
+<div class="section-head"><h2>Your hair profile</h2><span>Step 1 of 3</span></div>
+<div class="card"><div class="upload"><div style="font-size:27px">▧</div><strong>Add photos of yourself</strong><small>Best results: clear, natural light, no hat or filter. Add a front view, side views, and a top view if possible.</small><label class="btn" for="selfFiles">Choose photos</label><input id="selfFiles" type="file" accept="image/*" multiple></div><div class="grid" id="selfGrid"></div></div>
+<div class="card"><h3 style="margin:0 0 5px;font-size:16px">Hair details</h3><p style="margin:0;color:var(--muted);font-size:13px">Optional notes to help describe your hair.</p>
+<div class="field"><label for="texture">Hair texture</label><select id="texture"><option value="">Choose one</option><option>Straight</option><option>Wavy</option><option>Curly</option><option>Coily</option><option>Not sure</option></select></div>
+<div class="field"><label for="density">Hair density / thickness</label><select id="density"><option value="">Choose one</option><option>Fine / thin</option><option>Medium</option><option>Thick / dense</option><option>Mixed or changing</option><option>Not sure</option></select></div>
+<div class="field"><label for="haircolor">Natural hair color</label><input id="haircolor" placeholder="e.g. dark brown, salt and pepper"></div>
+<div class="field"><label for="notes">Hairline or styling notes</label><textarea id="notes" rows="3" placeholder="e.g. temples receding, cowlick at crown, prefer low maintenance"></textarea></div><button class="btn" id="saveProfile">Save hair details</button><span id="saveMsg" style="font-size:12px;color:#39734b;margin-left:8px"></span></div>
+</section>
+<section class="panel" id="inspiration">
+<div class="section-head"><h2>Hair inspiration</h2><span>Step 2 of 3</span></div>
+<div class="card"><div class="upload"><div style="font-size:27px">✧</div><strong>Upload haircuts you like</strong><small>Save photos from a barber, celebrity, social media, or anywhere else. Add more than one style to compare later.</small><label class="btn" for="inspFiles">Add inspiration photos</label><input id="inspFiles" type="file" accept="image/*" multiple></div><div class="grid" id="inspGrid"></div></div>
+</section>
+<section class="panel" id="looks">
+<div class="section-head"><h2>My looks</h2><span>Your shortlist</span></div>
+<div class="card"><h3 style="margin:0 0 7px;font-size:16px">Your saved styles</h3><p style="font-size:13px;color:var(--muted);margin:0">This is where your AI-generated haircut try-ons and favorite styles will appear. The image-generation connection is the next development step.</p><div class="empty">No generated looks yet.</div></div>
+</section>
+<section class="panel" id="barber">
+<div class="section-head"><h2>Barber mode</h2><span>Step 3 of 3</span></div>
+<div class="card"><h3 style="margin:0 0 12px;font-size:16px">Your barber consultation</h3><div class="steps">
+<div class="step"><div class="num">1</div><div><b>Bring your current photos</b><p>Show front, side, and top views so your barber can assess your hair growth and hairline.</p></div></div>
+<div class="step"><div class="num">2</div><div><b>Choose an inspiration style</b><p>Use your uploaded reference photos to explain the overall shape and finish you like.</p></div></div>
+<div class="step"><div class="num">3</div><div><b>Confirm what is realistic</b><p>Ask your barber to adapt the reference to your actual density, texture, growth patterns, and maintenance preferences.</p></div></div>
+</div><p style="font-size:12px;color:var(--muted);margin:16px 0 0">A printable barber reference sheet will be added after virtual try-on is connected.</p></div>
+</section>
+</main>
+<footer><span><b>◉</b>PROFILE</span><span><b>✧</b>DISCOVER</span><span><b>▣</b>MY LOOKS</span></footer>
+<script>
+const DB_NAME='hair-ai-private-v1', STORE='photos';
+let db;
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
+function allPhotos(kind){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result.filter(x=>x.kind===kind));r.onerror=()=>reject(r.error)})}
+function addPhoto(kind,file){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).add({kind,name:file.name,type:file.type,blob:file,created:Date.now()});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function deletePhoto(id){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function render(kind){const grid=document.getElementById(kind==='self'?'selfGrid':'inspGrid');const items=await allPhotos(kind);grid.innerHTML='';if(!items.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">No photos added yet.</div>';return}for(const item of items){const url=URL.createObjectURL(item.blob);const el=document.createElement('div');el.className='photo';const img=document.createElement('img');img.src=url;img.alt=item.name;const btn=document.createElement('button');btn.className='remove';btn.type='button';btn.textContent='×';btn.setAttribute('aria-label','Remove photo');btn.onclick=async()=>{await deletePhoto(item.id);render(kind)};const meta=document.createElement('div');meta.className='meta';meta.textContent=item.name;el.append(img,btn,meta);grid.append(el)}}
+async function handleFiles(input,kind){for(const file of input.files){if(file.type.startsWith('image/'))await addPhoto(kind,file)}input.value='';await render(kind)}
+document.getElementById('selfFiles').addEventListener('change',e=>handleFiles(e.target,'self'));
+document.getElementById('inspFiles').addEventListener('change',e=>handleFiles(e.target,'inspiration'));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab))}));
+const profileKeys=['texture','density','haircolor','notes'];
+function loadProfile(){profileKeys.forEach(k=>{const v=localStorage.getItem('hair-ai-'+k);if(v!==null)document.getElementById(k).value=v})}
+document.getElementById('saveProfile').onclick=()=>{profileKeys.forEach(k=>localStorage.setItem('hair-ai-'+k,document.getElementById(k).value));document.getElementById('saveMsg').textContent='Saved on this device.'};
+(async()=>{try{await openDB();await render('self');await render('inspiration');loadProfile()}catch(e){alert('Local photo storage could not be opened in this browser. Please try a current version of Safari or Chrome.')}})();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
